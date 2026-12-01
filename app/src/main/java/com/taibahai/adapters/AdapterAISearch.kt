@@ -10,6 +10,7 @@ import androidx.recyclerview.widget.RecyclerView
 import com.network.interfaces.OnItemClick
 import com.taibahai.R
 import com.taibahai.models.ModelSearchAI
+import com.taibahai.utils.toFormattedHtml
 
 class AdapterAISearch( val context: Context, val messageList: ArrayList<ModelSearchAI>, var listener:OnItemClick) : RecyclerView.Adapter<RecyclerView.ViewHolder>() {
 
@@ -34,7 +35,7 @@ class AdapterAISearch( val context: Context, val messageList: ArrayList<ModelSea
             viewHolder.sendMessage.text = currentMessage.message
         } else {
             val viewHolder = holder as ReceiveMessageViewHolder
-            viewHolder.receiveMessage.text = currentMessage.message
+            viewHolder.receiveMessage.text = currentMessage.message.toFormattedHtml()
 
             holder.ivPlay.setOnClickListener {
 

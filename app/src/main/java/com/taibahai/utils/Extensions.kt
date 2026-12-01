@@ -6,6 +6,14 @@ import android.view.MenuInflater
 import android.view.MenuItem
 import android.view.View
 import android.widget.PopupMenu
+import android.text.Html
+import android.text.Spanned
+
+fun String.toFormattedHtml(): Spanned {
+    var formatted = this.replace(Regex("\\*\\*(.*?)\\*\\*"), "<b>$1</b>")
+    formatted = formatted.replace(Regex("\\*(.*?)\\*"), "<i>$1</i>")
+    return Html.fromHtml(formatted, Html.FROM_HTML_MODE_LEGACY)
+}
 
 fun Context.showOptionsMenu(
     view: View,
